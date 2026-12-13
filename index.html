@@ -325,9 +325,9 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
 /* ---------- Câu chuyện hình thành (2 cột thoáng) ---------- */
 .story-layout { display: grid; grid-template-columns: 410px 1fr; gap: 54px; align-items: start; }
 .story-side {
-  position: sticky; top: 120px; overflow: hidden;
+  position: sticky; top: 108px; overflow: hidden;
   background: linear-gradient(155deg, var(--pink-dark) 0%, var(--pink) 58%, #e86b95 100%);
-  color: var(--white); border-radius: 26px; padding: 30px 28px;
+  color: var(--white); border-radius: 26px; padding: 24px 24px 26px;
   border: 1px solid rgba(255, 255, 255, .25); border-top: 5px solid var(--pink-soft); box-shadow: var(--shadow-lg);
 }
 .story-side::before {
@@ -339,11 +339,22 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
   border-radius: 50%; background: radial-gradient(circle, rgba(253, 235, 241, .18), transparent 70%); pointer-events: none;
 }
 .story-logo-box {
-  position: relative; z-index: 1; background: var(--white); border-radius: 18px; padding: 18px 24px;
-  display: flex; align-items: center; justify-content: center;
-  border: 2px solid var(--pink-soft); box-shadow: 0 10px 24px rgba(130, 26, 63, .22); margin-bottom: 22px;
+  position: relative; z-index: 1; background: var(--white); border-radius: 20px; padding: 10px 10px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  border: 2px solid var(--pink-soft); box-shadow: 0 10px 24px rgba(130, 26, 63, .22); margin-bottom: 20px;
 }
-.story-logo-box img { height: 64px; width: 122px; object-fit: contain; }
+.story-logo-photo {
+  width: 100%; border-radius: 13px; overflow: hidden;
+  aspect-ratio: 4 / 3; background: var(--pink-soft);
+}
+.story-logo-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
+}
+.story-logo-mark {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  padding-top: 2px;
+}
+.story-logo-mark img { height: 46px; width: 88px; object-fit: contain; display: block; }
 .story-quote-mark { position: relative; z-index: 1; font-family: Georgia, serif; font-size: 52px; line-height: .8; color: var(--pink-soft); margin-bottom: 6px; }
 .story-side blockquote { position: relative; z-index: 1; margin: 0; font-size: 19px; font-weight: 500; line-height: 1.62; color: var(--white); }
 .story-signature {
@@ -1084,17 +1095,12 @@ html.is-authed .auth-card {
     <div class="auth-brand">
       <img src="assets/img/logo-sch.png" alt="Logo Senior Care Hub" width="118" height="62">
       <h2 id="authHeading">Senior Care Hub</h2>
-      <p>Vui lòng đăng nhập để truy cập trang web</p>
+      <p>Vui lòng nhập mật khẩu để truy cập trang web</p>
     </div>
 
     <form id="authForm" novalidate>
       <div class="auth-field">
-        <label for="authUser">Tên đăng nhập</label>
-        <input id="authUser" name="username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập" required>
-      </div>
-
-      <div class="auth-field">
-        <label for="authPass">Mật khẩu</label>
+        <label for="authPass">Mật khẩu truy cập</label>
         <div class="auth-input-wrap">
           <input id="authPass" name="password" type="password" class="has-toggle" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
           <button type="button" class="auth-toggle-pass" id="authTogglePass" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
@@ -1113,7 +1119,7 @@ html.is-authed .auth-card {
       <button type="submit" class="btn btn-pink auth-submit">Đăng nhập</button>
     </form>
 
-    <p class="auth-foot">Cần hỗ trợ cấp tài khoản? Gọi Hotline <a href="tel:0778802706">0778 802 706</a></p>
+    <p class="auth-foot">Cần hỗ trợ mật khẩu truy cập? Gọi Hotline <a href="tel:0778802706">0778 802 706</a></p>
   </div>
 </div>
 
@@ -1122,9 +1128,7 @@ html.is-authed .auth-card {
     <span class="tb-slogan">Senior Care Hub – Trung tâm cung cấp dịch vụ chăm sóc sức khoẻ tại nhà và cộng đồng</span>
     <div class="topbar-right">
       <a href="tel:0778802706">
-        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-        Hotline: 0778 802 706
-      </a>
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0
       <button type="button" class="tb-logout" id="logoutBtn" title="Đăng xuất khỏi trang">Đăng xuất</button>
     </div>
   </div>
@@ -1153,7 +1157,7 @@ html.is-authed .auth-card {
   <div id="panel-gioi-thieu" class="tab-panel is-active" data-title="Giới thiệu – Senior Care Hub (SCH)">
     <section class="hero">
       <div class="hero-bg-layer" aria-hidden="true">
-        <img src="assets/img/nen_web.jpeg" alt="Đội ngũ Senior Care Hub" data-fallbacks="assets/img/nen_web.jpg,nen_web.jpeg,nen_web.jpg" onerror="var l=(this.dataset.fallbacks||'').split(',').filter(Boolean);if(l.length){this.src=l.shift();this.dataset.fallbacks=l.join(',');}">
+        <img src="assets/img/nen_web.jpg" alt="Đội ngũ Senior Care Hub" data-fallbacks="assets/img/nen_web.jpg,nen_web.jpeg,nen_web.jpg" onerror="var l=(this.dataset.fallbacks||'').split(',').filter(Boolean);if(l.length){this.src=l.shift();this.dataset.fallbacks=l.join(',');}">
       </div>
       <div class="container">
         <div class="hero-text">
@@ -1183,7 +1187,12 @@ html.is-authed .auth-card {
         <div class="story-layout">
           <aside class="story-side">
             <div class="story-logo-box">
-              <img src="assets/img/logo-sch.png" alt="Logo Senior Care Hub" width="122" height="64">
+              <div class="story-logo-photo">
+                <img src="assets/img/nen_o_trang.jpg" alt="Đội ngũ Senior Care Hub" data-fallbacks="assets/img/nen_o_trang.jpg,assets/img/nen_o_trang.png,nen_o_trang.jpeg,nen_o_trang.jpg,nen_o_trang.png" onerror="var l=(this.dataset.fallbacks||'').split(',').filter(Boolean);if(l.length){this.src=l.shift();this.dataset.fallbacks=l.join(',');}">
+              </div>
+              <div class="story-logo-mark">
+                <img src="assets/img/logo-sch.png" alt="Logo Senior Care Hub" width="88" height="46">
+              </div>
             </div>
             <div class="story-quote-mark" aria-hidden="true">“</div>
             <blockquote>Tuổi già không đồng nghĩa với sự phụ thuộc hay thu hẹp những niềm vui trong cuộc sống.</blockquote>
@@ -1219,7 +1228,7 @@ html.is-authed .auth-card {
           </div>
           <figure class="overlap-visual" style="margin:0">
             <div class="visual-frame">
-              <img src="assets/img/tam-nhin.png" alt="Bác sĩ và điều dưỡng Senior Care Hub trò chuyện cùng người cao tuổi tại nhà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/tam-nhin.jpg';}">
+              <img src="assets/img/tam-nhin.png.webp" alt="Bác sĩ và điều dưỡng Senior Care Hub trò chuyện cùng người cao tuổi tại nhà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/tam-nhin.jpg';}">
             </div>
             <figcaption class="visual-caption">Hệ sinh thái chăm sóc toàn diện tại nhà &amp; cộng đồng</figcaption>
           </figure>
@@ -1228,7 +1237,7 @@ html.is-authed .auth-card {
         <div class="overlap-row mission-row" id="su-menh">
           <figure class="overlap-visual" style="margin:0">
             <div class="visual-frame">
-              <img src="assets/img/su-menh.png" alt="Điều dưỡng Senior Care Hub tư vấn kế hoạch chăm sóc cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/su-menh.jpg';}">
+              <img src="assets/img/su-menh.png.webp" alt="Điều dưỡng Senior Care Hub tư vấn kế hoạch chăm sóc cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/su-menh.jpg';}">
             </div>
             <figcaption class="visual-caption">Đồng hành chăm sóc tận tâm cùng gia đình mỗi ngày</figcaption>
           </figure>
@@ -1258,7 +1267,7 @@ html.is-authed .auth-card {
         <div class="values-cards">
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-tan-tam.png" alt="Điều dưỡng đo huyết áp tận tâm cho người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-tan-tam.jpg';}">
+              <img src="assets/img/gt-tan-tam.png.webp" alt="Điều dưỡng đo huyết áp tận tâm cho người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-tan-tam.jpg';}">
             </div>
             <h3>Tận tâm</h3>
             <p class="val-quote">“Xuất phát từ trái tim của dịch vụ chăm sóc”</p>
@@ -1267,7 +1276,7 @@ html.is-authed .auth-card {
 
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-thau-hieu.png" alt="Bác sĩ lắng nghe và trò chuyện thấu hiểu cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-thau-hieu.jpg';}">
+              <img src="assets/img/gt-thau-hieu.png.webp" alt="Bác sĩ lắng nghe và trò chuyện thấu hiểu cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-thau-hieu.jpg';}">
             </div>
             <h3>Thấu hiểu</h3>
             <p class="val-quote">“Luôn thấu hiểu dù cho đó là điều nhỏ nhất”</p>
@@ -1276,7 +1285,7 @@ html.is-authed .auth-card {
 
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-dong-hanh.png" alt="Điều dưỡng đồng hành hỗ trợ người cao tuổi tập vận động phục hồi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-dong-hanh.jpg';}">
+              <img src="assets/img/gt-dong-hanh.png.png" alt="Điều dưỡng đồng hành hỗ trợ người cao tuổi tập vận động phục hồi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-dong-hanh.jpg';}">
             </div>
             <h3>Đồng hành</h3>
             <p class="val-quote">“Gắn kết bền vững cùng gia đình”</p>
@@ -1285,7 +1294,7 @@ html.is-authed .auth-card {
 
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-se-chia.png" alt="Nhân viên chăm sóc và các cụ bà sẻ chia trò chuyện bên tách trà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-se-chia.jpg';}">
+              <img src="assets/img/gt-se-chia.png.webp" alt="Nhân viên chăm sóc và các cụ bà sẻ chia trò chuyện bên tách trà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-se-chia.jpg';}">
             </div>
             <h3>Sẻ chia</h3>
             <p class="val-quote">“Chia sẻ yêu thương, lan tỏa kết nối”</p>
@@ -2274,16 +2283,15 @@ html.is-authed .auth-card {
     });
   }
 
-  // ===== CẤU HÌNH TÀI KHOẢN ĐĂNG NHẬP (đổi hoặc thêm tài khoản tại đây) =====
+  // ===== CẤU HÌNH MẬT KHẨU ĐĂNG NHẬP (đổi hoặc thêm mật khẩu tại đây) =====
   var AUTH_STORAGE_KEY = 'sch_portal_auth_v1';
-  var AUTH_ACCOUNTS = [
-    { user: 'admin', pass: '123456' }
-    // , { user: 'khachhang', pass: 'sch2026' }
+  var AUTH_PASSWORDS = [
+    'AnNhienPhuc2026'
+    // , 'sch2026'
   ];
 
   var authCard = document.getElementById('authCard');
   var authForm = document.getElementById('authForm');
-  var authUser = document.getElementById('authUser');
   var authPass = document.getElementById('authPass');
   var authRemember = document.getElementById('authRemember');
   var authError = document.getElementById('authError');
@@ -2325,7 +2333,7 @@ html.is-authed .auth-card {
     if (authTogglePass) authTogglePass.textContent = 'Hiện';
     if (authError) authError.classList.remove('show');
     setTimeout(function () {
-      if (authUser) authUser.focus();
+      if (authPass) authPass.focus();
     }, 80);
   }
 
@@ -2350,31 +2358,29 @@ html.is-authed .auth-card {
     });
   }
 
-  if (authForm && authUser && authPass) {
+  if (authForm && authPass) {
     authForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var u = authUser.value.trim().toLowerCase();
       var p = authPass.value;
 
-      if (!u || !p) {
-        showAuthError('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');
+      if (!p) {
+        showAuthError('Vui lòng nhập mật khẩu.');
+        authPass.focus();
         return;
       }
 
-      var matched = AUTH_ACCOUNTS.some(function (acc) {
-        return acc.user.toLowerCase() === u && acc.pass === p;
-      });
+      var matched = AUTH_PASSWORDS.indexOf(p) !== -1;
 
       if (matched) {
         unlockSite(!!(authRemember && authRemember.checked));
       } else {
-        showAuthError('Tên đăng nhập hoặc mật khẩu chưa đúng. Vui lòng thử lại.');
+        showAuthError('Mật khẩu chưa đúng. Vui lòng thử lại.');
         authPass.select();
       }
     });
 
     if (!document.documentElement.classList.contains('is-authed')) {
-      setTimeout(function () { authUser.focus(); }, 100);
+      setTimeout(function () { authPass.focus(); }, 100);
     }
   }
 
