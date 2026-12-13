@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&display=swap" rel="stylesheet">
+<script>
+// Kiểm tra trạng thái đăng nhập sớm để không bị nháy nội dung khi tải lại trang
+(function () {
+  try {
+    var k = 'sch_portal_auth_v1';
+    if (sessionStorage.getItem(k) === 'ok' || localStorage.getItem(k) === 'ok') {
+      document.documentElement.classList.add('is-authed', 'auth-ready');
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
 /* =========================================================
    Senior Care Hub (SCH) – Phối màu: Hồng & Trắng, chữ Đen
@@ -812,17 +823,310 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
   .overlap-visual { padding: 10px 10px 12px; }
   .cta { padding: 36px 20px; }
 }
+
+/* ---------- Cổng đăng nhập trước khi vào trang ---------- */
+html:not(.is-authed) body {
+  overflow: hidden;
+}
+html:not(.is-authed) .topbar,
+html:not(.is-authed) .site-header,
+html:not(.is-authed) main,
+html:not(.is-authed) .site-footer,
+html:not(.is-authed) .float-contact,
+html:not(.is-authed) .to-top {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+html.is-authed .topbar,
+html.is-authed .site-header,
+html.is-authed main,
+html.is-authed .site-footer,
+html.is-authed .float-contact,
+html.is-authed .to-top {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse 640px 340px at 14% 16%, rgba(243, 191, 209, .58), transparent 72%),
+    radial-gradient(ellipse 620px 340px at 86% 84%, rgba(253, 235, 241, .95), transparent 74%),
+    linear-gradient(135deg, #ffffff 0%, #fdeaf0 52%, #fff8fa 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .32s cubic-bezier(.22, 1, .36, 1), visibility .32s ease;
+}
+html.is-authed .auth-gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.auth-ready .auth-gate {
+  display: none;
+}
+
+.auth-card {
+  position: relative;
+  width: min(430px, 100%);
+  background: var(--white);
+  border: 1.5px solid var(--pink-border);
+  border-radius: 28px;
+  padding: 36px 32px 30px;
+  box-shadow: 0 24px 60px rgba(176, 48, 93, .16);
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+html.is-authed .auth-card {
+  transform: translate3d(0, -14px, 0) scale(.98);
+}
+.auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--pink-dark), var(--pink), var(--pink-mid));
+}
+.auth-card.is-shake {
+  animation: authShake .38s ease;
+}
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.auth-brand img {
+  height: 62px;
+  width: auto;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+.auth-brand h2 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text);
+  margin: 0 0 4px;
+  letter-spacing: .2px;
+}
+.auth-brand p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--pink-dark);
+  font-weight: 600;
+}
+
+.auth-field {
+  margin-bottom: 15px;
+}
+.auth-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.auth-input-wrap {
+  position: relative;
+}
+.auth-field input[type="text"],
+.auth-field input[type="password"] {
+  width: 100%;
+  font: inherit;
+  font-size: 15.5px;
+  padding: 12px 15px;
+  border-radius: 13px;
+  border: 1.5px solid var(--pink-border);
+  background: var(--pink-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.auth-field input.has-toggle {
+  padding-right: 64px;
+}
+.auth-field input:focus {
+  border-color: var(--pink);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(216, 75, 122, .12);
+}
+.auth-toggle-pass {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--pink-soft);
+  color: var(--pink-dark);
+  border: 1px solid var(--pink-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.auth-toggle-pass:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--white);
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 18px;
+  font-size: 14px;
+}
+.auth-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-soft);
+  font-weight: 500;
+  user-select: none;
+}
+.auth-remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--pink);
+  cursor: pointer;
+}
+
+.auth-error {
+  display: none;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff0f3;
+  border: 1px solid #f4a4b8;
+  color: #a61c46;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.auth-error.show {
+  display: block;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 16px;
+}
+
+.auth-foot {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.auth-foot a {
+  color: var(--pink-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+.auth-foot a:hover {
+  text-decoration: underline;
+}
+
+.topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tb-logout {
+  appearance: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  padding: 4px 13px;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.tb-logout:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--pink-dark);
+}
+
 </style>
 </head>
 <body>
 
+<!-- ==================== CỔNG ĐĂNG NHẬP TRƯỚC KHI VÀO TRANG ==================== -->
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+  <div class="auth-card" id="authCard">
+    <div class="auth-brand">
+      <img src="assets/img/logo-sch.png" alt="Logo Senior Care Hub" width="118" height="62">
+      <h2 id="authHeading">Senior Care Hub</h2>
+      <p>Vui lòng đăng nhập để truy cập trang web</p>
+    </div>
+
+    <form id="authForm" novalidate>
+      <div class="auth-field">
+        <label for="authUser">Tên đăng nhập</label>
+        <input id="authUser" name="username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập" required>
+      </div>
+
+      <div class="auth-field">
+        <label for="authPass">Mật khẩu</label>
+        <div class="auth-input-wrap">
+          <input id="authPass" name="password" type="password" class="has-toggle" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+          <button type="button" class="auth-toggle-pass" id="authTogglePass" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+        </div>
+      </div>
+
+      <div class="auth-row">
+        <label class="auth-remember">
+          <input type="checkbox" id="authRemember" checked>
+          <span>Ghi nhớ đăng nhập</span>
+        </label>
+      </div>
+
+      <p class="auth-error" id="authError" role="alert"></p>
+
+      <button type="submit" class="btn btn-pink auth-submit">Đăng nhập</button>
+    </form>
+
+    <p class="auth-foot">Cần hỗ trợ cấp tài khoản? Gọi Hotline <a href="tel:0778802706">0778 802 706</a></p>
+  </div>
+</div>
+
 <div class="topbar">
   <div class="container">
     <span class="tb-slogan">Senior Care Hub – Trung tâm cung cấp dịch vụ chăm sóc sức khoẻ tại nhà và cộng đồng</span>
-    <a href="tel:0778802706">
-      <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      Hotline: 0778 802 706
-    </a>
+    <div class="topbar-right">
+      <a href="tel:0778802706">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        Hotline: 0778 802 706
+      </a>
+      <button type="button" class="tb-logout" id="logoutBtn" title="Đăng xuất khỏi trang">Đăng xuất</button>
+    </div>
   </div>
 </div>
 
@@ -881,7 +1185,8 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
             <div class="story-logo-box">
               <img src="assets/img/logo-sch.png" alt="Logo Senior Care Hub" width="122" height="64">
             </div>
-            <blockquote>“ Tuổi già không đồng nghĩa với sự phụ thuộc hay thu hẹp những niềm vui trong cuộc sống.cuộc sống.”</blockquote>
+            <div class="story-quote-mark" aria-hidden="true">“</div>
+            <blockquote>Tuổi già không đồng nghĩa với sự phụ thuộc hay thu hẹp những niềm vui trong cuộc sống.</blockquote>
             <div class="story-signature">
               <div class="story-signature-text">
                 <cite>Senior Care Hub</cite>
@@ -914,7 +1219,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
           </div>
           <figure class="overlap-visual" style="margin:0">
             <div class="visual-frame">
-              <img src="assets/img/tam-nhin.png.webp" alt="Bác sĩ và điều dưỡng Senior Care Hub trò chuyện cùng người cao tuổi tại nhà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/tam-nhin.jpg';}">
+              <img src="assets/img/tam-nhin.png" alt="Bác sĩ và điều dưỡng Senior Care Hub trò chuyện cùng người cao tuổi tại nhà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/tam-nhin.jpg';}">
             </div>
             <figcaption class="visual-caption">Hệ sinh thái chăm sóc toàn diện tại nhà &amp; cộng đồng</figcaption>
           </figure>
@@ -923,7 +1228,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
         <div class="overlap-row mission-row" id="su-menh">
           <figure class="overlap-visual" style="margin:0">
             <div class="visual-frame">
-              <img src="assets/img/su-menh.png.webp" alt="Điều dưỡng Senior Care Hub tư vấn kế hoạch chăm sóc cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/su-menh.jpg';}">
+              <img src="assets/img/su-menh.png" alt="Điều dưỡng Senior Care Hub tư vấn kế hoạch chăm sóc cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/su-menh.jpg';}">
             </div>
             <figcaption class="visual-caption">Đồng hành chăm sóc tận tâm cùng gia đình mỗi ngày</figcaption>
           </figure>
@@ -953,7 +1258,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
         <div class="values-cards">
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-tan-tam.png.webp" alt="Điều dưỡng đo huyết áp tận tâm cho người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-tan-tam.jpg';}">
+              <img src="assets/img/gt-tan-tam.png" alt="Điều dưỡng đo huyết áp tận tâm cho người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-tan-tam.jpg';}">
             </div>
             <h3>Tận tâm</h3>
             <p class="val-quote">“Xuất phát từ trái tim của dịch vụ chăm sóc”</p>
@@ -962,7 +1267,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
 
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-thau-hieu.png.webp" alt="Bác sĩ lắng nghe và trò chuyện thấu hiểu cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-thau-hieu.jpg';}">
+              <img src="assets/img/gt-thau-hieu.png" alt="Bác sĩ lắng nghe và trò chuyện thấu hiểu cùng người cao tuổi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-thau-hieu.jpg';}">
             </div>
             <h3>Thấu hiểu</h3>
             <p class="val-quote">“Luôn thấu hiểu dù cho đó là điều nhỏ nhất”</p>
@@ -971,7 +1276,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
 
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-dong-hanh.png.png" alt="Điều dưỡng đồng hành hỗ trợ người cao tuổi tập vận động phục hồi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-dong-hanh.jpg';}">
+              <img src="assets/img/gt-dong-hanh.png" alt="Điều dưỡng đồng hành hỗ trợ người cao tuổi tập vận động phục hồi" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-dong-hanh.jpg';}">
             </div>
             <h3>Đồng hành</h3>
             <p class="val-quote">“Gắn kết bền vững cùng gia đình”</p>
@@ -980,7 +1285,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
 
           <article class="val-card">
             <div class="val-avatar">
-              <img src="assets/img/gt-se-chia.png.webp" alt="Nhân viên chăm sóc và các cụ bà sẻ chia trò chuyện bên tách trà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-se-chia.jpg';}">
+              <img src="assets/img/gt-se-chia.png" alt="Nhân viên chăm sóc và các cụ bà sẻ chia trò chuyện bên tách trà" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/img/gt-se-chia.jpg';}">
             </div>
             <h3>Sẻ chia</h3>
             <p class="val-quote">“Chia sẻ yêu thương, lan tỏa kết nối”</p>
@@ -1966,6 +2271,116 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
       fb.innerHTML = 'Đã sao chép thông tin của <strong>' + name.replace(/</g, '&lt;') + '</strong>. Bạn có thể dán vào Zalo <a href="https://zalo.me/0778802706" target="_blank" rel="noopener"><strong>0778 802 706</strong></a> hoặc gọi ngay để được tư vấn.';
       fb.classList.add('show');
       window.open('https://zalo.me/0778802706', '_blank', 'noopener');
+    });
+  }
+
+  // ===== CẤU HÌNH TÀI KHOẢN ĐĂNG NHẬP (đổi hoặc thêm tài khoản tại đây) =====
+  var AUTH_STORAGE_KEY = 'sch_portal_auth_v1';
+  var AUTH_ACCOUNTS = [
+    { user: 'admin', pass: '123456' }
+    // , { user: 'khachhang', pass: 'sch2026' }
+  ];
+
+  var authCard = document.getElementById('authCard');
+  var authForm = document.getElementById('authForm');
+  var authUser = document.getElementById('authUser');
+  var authPass = document.getElementById('authPass');
+  var authRemember = document.getElementById('authRemember');
+  var authError = document.getElementById('authError');
+  var authTogglePass = document.getElementById('authTogglePass');
+  var logoutBtn = document.getElementById('logoutBtn');
+  var authHideTimer = null;
+
+  function unlockSite(remember) {
+    try {
+      sessionStorage.setItem(AUTH_STORAGE_KEY, 'ok');
+      if (remember) localStorage.setItem(AUTH_STORAGE_KEY, 'ok');
+      else localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (err) {}
+
+    if (authError) authError.classList.remove('show');
+    document.documentElement.classList.add('is-authed');
+    if (authHideTimer) clearTimeout(authHideTimer);
+    authHideTimer = setTimeout(function () {
+      document.documentElement.classList.add('auth-ready');
+      movePill(false);
+    }, 340);
+    setTimeout(function () { movePill(false); }, 40);
+  }
+
+  function lockSite() {
+    try {
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (err) {}
+
+    if (authHideTimer) clearTimeout(authHideTimer);
+    document.documentElement.classList.remove('auth-ready');
+    void document.documentElement.offsetWidth;
+    document.documentElement.classList.remove('is-authed');
+    if (authPass) {
+      authPass.value = '';
+      authPass.type = 'password';
+    }
+    if (authTogglePass) authTogglePass.textContent = 'Hiện';
+    if (authError) authError.classList.remove('show');
+    setTimeout(function () {
+      if (authUser) authUser.focus();
+    }, 80);
+  }
+
+  function showAuthError(msg) {
+    if (authError) {
+      authError.textContent = msg;
+      authError.classList.add('show');
+    }
+    if (authCard) {
+      authCard.classList.remove('is-shake');
+      void authCard.offsetWidth;
+      authCard.classList.add('is-shake');
+    }
+  }
+
+  if (authTogglePass && authPass) {
+    authTogglePass.addEventListener('click', function () {
+      var show = authPass.type === 'password';
+      authPass.type = show ? 'text' : 'password';
+      authTogglePass.textContent = show ? 'Ẩn' : 'Hiện';
+      authPass.focus();
+    });
+  }
+
+  if (authForm && authUser && authPass) {
+    authForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var u = authUser.value.trim().toLowerCase();
+      var p = authPass.value;
+
+      if (!u || !p) {
+        showAuthError('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');
+        return;
+      }
+
+      var matched = AUTH_ACCOUNTS.some(function (acc) {
+        return acc.user.toLowerCase() === u && acc.pass === p;
+      });
+
+      if (matched) {
+        unlockSite(!!(authRemember && authRemember.checked));
+      } else {
+        showAuthError('Tên đăng nhập hoặc mật khẩu chưa đúng. Vui lòng thử lại.');
+        authPass.select();
+      }
+    });
+
+    if (!document.documentElement.classList.contains('is-authed')) {
+      setTimeout(function () { authUser.focus(); }, 100);
+    }
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function () {
+      lockSite();
     });
   }
 
