@@ -96,22 +96,26 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
 /* ---------- Thanh trên cùng ---------- */
 .topbar {
   background: linear-gradient(90deg, var(--pink-dark), var(--pink));
-  color: var(--white);
+  color: #ffffff;
   font-size: 14.5px;
   border-bottom: 1px solid rgba(255, 255, 255, .25);
 }
 .topbar .container {
   display: flex; justify-content: space-between; align-items: center;
-  min-height: 44px; gap: 12px;
+  min-height: 44px; padding-block: 6px; gap: 16px;
 }
-.topbar a {
-  color: var(--white); text-decoration: none; font-weight: 700;
+.topbar a,
+.topbar a:link,
+.topbar a:visited {
+  color: #ffffff; text-decoration: none; font-weight: 700;
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity .2s ease;
 }
 .topbar a:hover { opacity: .88; }
-.topbar svg { width: 17px; height: 17px; fill: var(--white); flex-shrink: 0; }
-.topbar .tb-slogan { opacity: .96; font-weight: 500; }
+.topbar svg { width: 17px; height: 17px; fill: #ffffff; flex-shrink: 0; display: block; }
+.topbar .tb-slogan { color: #ffffff; opacity: .96; font-weight: 500; min-width: 0; }
+.topbar .tb-hotline-text { display: inline; color: #ffffff; }
 
 /* ---------- Header + thanh trượt menu ---------- */
 .site-header {
@@ -791,6 +795,7 @@ h1, h2, h3, h4 { line-height: 1.28; color: var(--text); margin: 0 0 .55em; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .topbar .tb-slogan { display: none; }
   .topbar .container { justify-content: center; }
+  .topbar-right { margin-left: 0; justify-content: center; flex-wrap: wrap; }
 }
 @media (max-width: 960px) {
   .hero {
@@ -1063,17 +1068,25 @@ html.is-authed .auth-card {
 .topbar-right {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 14px;
-  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  flex-wrap: nowrap;
 }
 .tb-logout {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
-  color: var(--white);
-  background: rgba(255, 255, 255, .16);
-  border: 1px solid rgba(255, 255, 255, .42);
+  color: #ffffff;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .48);
   border-radius: 999px;
   padding: 4px 13px;
   cursor: pointer;
@@ -1127,8 +1140,10 @@ html.is-authed .auth-card {
   <div class="container">
     <span class="tb-slogan">Senior Care Hub – Trung tâm cung cấp dịch vụ chăm sóc sức khoẻ tại nhà và cộng đồng</span>
     <div class="topbar-right">
-      <a href="tel:0778802706">
-        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0
+      <a class="tb-phone" href="tel:0778802706">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span class="tb-hotline-text">Hotline: 0778 802 706</span>
+      </a>
       <button type="button" class="tb-logout" id="logoutBtn" title="Đăng xuất khỏi trang">Đăng xuất</button>
     </div>
   </div>
@@ -1193,8 +1208,9 @@ html.is-authed .auth-card {
               <div class="story-logo-mark">
                 <img src="assets/img/logo-sch.png" alt="Logo Senior Care Hub" width="88" height="46">
               </div>
-            </div
-            <blockquote>" Tuổi già không đồng nghĩa với sự phụ thuộc hay thu hẹp những niềm vui trong cuộc sống."</blockquote>
+            </div>
+            <div class="story-quote-mark" aria-hidden="true">“</div>
+            <blockquote>Tuổi già không đồng nghĩa với sự phụ thuộc hay thu hẹp những niềm vui trong cuộc sống.</blockquote>
             <div class="story-signature">
               <div class="story-signature-text">
                 <cite>Senior Care Hub</cite>
@@ -1553,28 +1569,21 @@ html.is-authed .auth-card {
                 </tr>
                 <tr>
                   <td class="stt">4</td>
-                  <td><strong>Chăm sóc hô hấp</strong></td>
-                  <td>Chăm sóc canuyn mở khí quản</td>
+                  <td><strong>Chăm sóc hậu môn nhân tạo</strong></td>
+                  <td>Thay túi hậu môn nhân tạo / Chăm sóc hậu môn nhân tạo</td>
                   <td class="unit">Lần</td>
                   <td class="cost"><span>250.000 – 350.000 đ</span></td>
                 </tr>
-                <tr>
-                  <td class="stt">5</td>
-                  <td><strong>Chăm sóc hô hấp</strong></td>
-                  <td>Hút đờm qua đường hô hấp</td>
-                  <td class="unit">Lần</td>
-                  <td class="cost"><span>200.000 – 300.000 đ</span></td>
-                </tr>
                 <tr class="group-row"><td colspan="5">II. Dịch vụ hỗ trợ người cao tuổi</td></tr>
                 <tr>
-                  <td class="stt">6</td>
+                  <td class="stt">5</td>
                   <td><strong>Hỗ trợ khám chữa bệnh</strong></td>
                   <td>Đưa người cao tuổi đi khám bệnh, tái khám (không có điều dưỡng đi cùng)</td>
                   <td class="unit">Lượt</td>
                   <td class="cost"><span>200.000 – 300.000 đ</span></td>
                 </tr>
                 <tr>
-                  <td class="stt">7</td>
+                  <td class="stt">6</td>
                   <td><strong>Hỗ trợ khám chữa bệnh</strong></td>
                   <td>Đưa người cao tuổi đi khám bệnh, tái khám (có điều dưỡng đi cùng)</td>
                   <td class="unit">Lượt</td>
@@ -1659,7 +1668,7 @@ html.is-authed .auth-card {
                   <th class="left" style="width:170px">Mức độ</th>
                   <th class="left">Đặc điểm người cao tuổi</th>
                   <th class="left">Nội dung phục hồi chức năng</th>
-                  <th>Giá dịch vụ</th>
+                  <th>Phí dịch vụ</th>
                 </tr>
               </thead>
               <tbody>
@@ -2285,7 +2294,7 @@ html.is-authed .auth-card {
   // ===== CẤU HÌNH MẬT KHẨU ĐĂNG NHẬP (đổi hoặc thêm mật khẩu tại đây) =====
   var AUTH_STORAGE_KEY = 'sch_portal_auth_v1';
   var AUTH_PASSWORDS = [
-    'AnNhienPhuc2026'
+    '123456'
     // , 'sch2026'
   ];
 
